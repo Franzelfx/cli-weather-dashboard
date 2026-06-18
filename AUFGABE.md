@@ -134,7 +134,9 @@ Implementiere drei Funktionen plus zwei Exceptions:
    - Unbekannter Code oder `None` → `("Unbekannt", "❓")`.
 
 2. **`format_weather(data) -> str`**
-   - Baut die mehrzeilige Ausgabe (gern die Box aus dem Beispiel).
+   - Baut die mehrzeilige **Box-Ausgabe** aus dem Beispiel (Rahmen mit
+     `┌ ┐ │ └ ┘`). Der Test prüft, dass die Ausgabe mit `┌` beginnt und mit `└`
+     endet – die Hilfsfunktion `_display_width` ist dafür schon vorgegeben.
    - Optionale Felder (`apparent_temperature`, `wind_speed`) nur anzeigen,
      wenn sie nicht `None` sind.
 
