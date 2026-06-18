@@ -3,6 +3,9 @@
 Kapselt alle HTTP-Aufrufe gegen die Wetter-API in einem eigenen Modul. Der Rest
 der Anwendung weiß dadurch nichts über `requests`, URLs oder JSON-Strukturen –
 er bekommt nur saubere Python-Dicts zurück.
+
+👉 AUFGABE: Implementiere die markierten TODO-Stellen. Die Tests in
+   tests/test_api_client.py verraten dir das genaue erwartete Verhalten.
 """
 
 from __future__ import annotations
@@ -34,31 +37,15 @@ def geocode_city(city: str) -> dict:
         CityNotFoundError: Wenn kein Ort gefunden wurde.
         WeatherAPIError: Bei Netzwerk-/HTTP-Fehlern.
     """
-    params = {
-        "name": city,
-        "count": 1,
-        "language": settings.LANGUAGE,
-        "format": "json",
-    }
-    try:
-        response = requests.get(
-            settings.GEOCODING_URL, params=params, timeout=settings.REQUEST_TIMEOUT
-        )
-        response.raise_for_status()
-    except requests.RequestException as exc:
-        raise WeatherAPIError(f"Geocoding fehlgeschlagen: {exc}") from exc
-
-    results = response.json().get("results")
-    if not results:
-        raise CityNotFoundError(f"Keine Stadt gefunden für: {city!r}")
-
-    place = results[0]
-    return {
-        "name": place["name"],
-        "country": place.get("country", ""),
-        "latitude": place["latitude"],
-        "longitude": place["longitude"],
-    }
+    # TODO:
+    #  1. Request an settings.GEOCODING_URL mit params
+    #     {"name": city, "count": 1, "language": settings.LANGUAGE,
+    #      "format": "json"} und timeout=settings.REQUEST_TIMEOUT.
+    #  2. response.raise_for_status() – HTTP-Fehler in WeatherAPIError umwandeln
+    #     (try/except requests.RequestException).
+    #  3. results = response.json().get("results"); ist es leer -> CityNotFoundError.
+    #  4. Das erste Ergebnis als Dict mit name/country/latitude/longitude zurückgeben.
+    raise NotImplementedError("geocode_city ist noch nicht implementiert")
 
 
 def get_current_weather(latitude: float, longitude: float, units: str = "metric") -> dict:
@@ -77,47 +64,17 @@ def get_current_weather(latitude: float, longitude: float, units: str = "metric"
     Raises:
         WeatherAPIError: Bei Netzwerk-/HTTP-Fehlern oder unerwarteter Antwort.
     """
-    imperial = units == "imperial"
-    params = {
-        "latitude": latitude,
-        "longitude": longitude,
-        "current": (
-            "temperature_2m,apparent_temperature,relative_humidity_2m,"
-            "wind_speed_10m,weather_code"
-        ),
-        "temperature_unit": "fahrenheit" if imperial else "celsius",
-        "wind_speed_unit": "mph" if imperial else "kmh",
-        "timezone": "auto",
-    }
-    if settings.API_KEY:
-        params["apikey"] = settings.API_KEY
-
-    try:
-        response = requests.get(
-            settings.FORECAST_URL, params=params, timeout=settings.REQUEST_TIMEOUT
-        )
-        response.raise_for_status()
-    except requests.RequestException as exc:
-        raise WeatherAPIError(f"Wetterabruf fehlgeschlagen: {exc}") from exc
-
-    payload = response.json()
-    current = payload.get("current")
-    current_units = payload.get("current_units", {})
-    if not current:
-        raise WeatherAPIError("Antwort der API enthielt keine aktuellen Wetterdaten.")
-
-    return {
-        "temperature": current["temperature_2m"],
-        "apparent_temperature": current.get("apparent_temperature"),
-        "humidity": current.get("relative_humidity_2m"),
-        "wind_speed": current.get("wind_speed_10m"),
-        "weather_code": current.get("weather_code"),
-        "units": {
-            "temperature": current_units.get("temperature_2m", "°C"),
-            "wind_speed": current_units.get("wind_speed_10m", "km/h"),
-            "humidity": current_units.get("relative_humidity_2m", "%"),
-        },
-    }
+    # TODO:
+    #  1. params bauen: latitude, longitude,
+    #     current="temperature_2m,apparent_temperature,relative_humidity_2m,"
+    #             "wind_speed_10m,weather_code",
+    #     timezone="auto".
+    #  2. Bei units == "imperial": temperature_unit="fahrenheit",
+    #     wind_speed_unit="mph" (sonst celsius / kmh).
+    #  3. Request mit timeout, raise_for_status -> WeatherAPIError bei Fehler.
+    #  4. payload["current"] und payload["current_units"] auslesen und das
+    #     Ergebnis-Dict (siehe Docstring) zusammenbauen.
+    raise NotImplementedError("get_current_weather ist noch nicht implementiert")
 
 
 def fetch_weather(city: str, units: str = "metric") -> dict:
@@ -127,8 +84,6 @@ def fetch_weather(city: str, units: str = "metric") -> dict:
         Dict mit ``location`` (Ergebnis von :func:`geocode_city`) und
         ``weather`` (Ergebnis von :func:`get_current_weather`).
     """
-    location = geocode_city(city)
-    weather = get_current_weather(
-        location["latitude"], location["longitude"], units=units
-    )
-    return {"location": location, "weather": weather}
+    # TODO: geocode_city + get_current_weather kombinieren und
+    #       {"location": ..., "weather": ...} zurückgeben.
+    raise NotImplementedError("fetch_weather ist noch nicht implementiert")
