@@ -1,0 +1,27 @@
+# Echte Secrets / lokale Konfiguration
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtuelle Umgebungen
+.venv/
+venv/
+env/
+
+# Test- & Tooling-Caches
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# OS / Editor
+.DS_Store
+.idea/
+.vscode/

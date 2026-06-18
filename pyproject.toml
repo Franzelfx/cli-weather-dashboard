@@ -1,0 +1,11 @@
+[project]
+name = "cli-weather-dashboard"
+version = "0.1.0"
+description = "Workshop-Projekt: Ein CLI Weather Dashboard mit Open-Meteo"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+# Sorgt dafür, dass "from src..." und "from config..." in den Tests funktionieren,
+# egal von wo pytest gestartet wird.
+pythonpath = ["."]
+testpaths = ["tests"]
